@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>פעילות 5 – سلّم الروابط</title>
+<style>
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+  font-family: 'Segoe UI', Tahoma, Arial, sans-serif;
+  background: linear-gradient(135deg, #064e3b, #065f46, #047857);
+  min-height: 100vh;
+  color: #fff;
+  padding: 20px;
+}
+.header {
+  text-align: center;
+  padding: 28px;
+  background: rgba(255,255,255,0.08);
+  border-radius: 20px;
+  margin-bottom: 25px;
+  border: 1px solid rgba(255,255,255,0.15);
+}
+.header h1 { font-size: 1.9em; color: #34d399; margin-bottom: 8px; }
+.subtitle { color: #a7f3d0; }
+.badge { background: #34d399; color: #064e3b; display: inline-block; padding: 5px 22px; border-radius: 20px; margin-top: 10px; font-weight: bold; font-size: 1.15em; }
+.connectors-panel {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(170px, 1fr));
+  gap: 12px;
+  margin: 18px 0;
+}
+.conn-card {
+  background: rgba(52,211,153,0.1);
+  border: 2px solid rgba(52,211,153,0.25);
+  border-radius: 14px;
+  padding: 16px;
+  text-align: center;
+  cursor: pointer;
+  transition: all 0.3s;
+  user-select: none;
+}
+.conn-card:hover { border-color: #34d399; transform: translateY(-2px); }
+.conn-card.used { opacity: 0.4; cursor: not-allowed; transform: none; }
+.conn-ar { font-size: 1.6em; font-weight: bold; color: #34d399; margin-bottom: 4px; }
+.conn-tr { font-size: 0.78em; color: rgba(255,255,255,0.55); font-family: monospace; }
+.conn-he { font-size: 0.88em; color: #a7f3d0; margin-top: 4px; }
+.conn-type { font-size: 0.75em; background: rgba(52,211,153,0.2); padding: 2px 8px; border-radius: 6px; color: #34d399; margin-top: 5px; display: inline-block; }
+.instruction { background: rgba(52,211,153,0.08); border-right: 4px solid #34d399; padding: 14px 18px; border-radius: 0 10px 10px 0; margin: 14px 0; color: #d1fae5; line-height: 1.7; }
+.section-title { color: #34d399; font-size: 1.15em; font-weight: bold; margin: 20px 0 14px; }
+.writing-zone {
+  background: rgba(255,255,255,0.06);
+  border: 2px solid rgba(255,255,255,0.13);
+  border-radius: 16px;
+  padding: 22px;
+  margin: 16px 0;
+  position: relative;
+}
+textarea {
+  width: 100%;
+  background: rgba(255,255,255,0.09);
+  border: 2px solid rgba(255,255,255,0.16);
+  border-radius: 12px;
+  color: #fff;
+  font-size: 1.1em;
+  padding: 14px;
+  resize: vertical;
+  font-family: inherit;
+  direction: rtl;
+  line-height: 1.85;
+  min-height: 200px;
+  transition: border-color 0.3s;
+}
+textarea:focus { outline: none; border-color: #34d399; }
+textarea::placeholder { color: rgba(255,255,255,0.35); }
+.inserted-chip {
+  display: inline-block;
+  background: rgba(52,211,153,0.25);
+  border: 1px solid #34d399;
+  border-radius: 8px;
+  padding: 3px 10px;
+  color: #34d399;
+  font-weight: bold;
+  margin: 3px;
+  font-size: 0.95em;
+}
+.checker-panel {
+  background: rgba(255,255,255,0.06);
+  border-radius: 16px;
+  padding: 22px;
+  margin: 16px 0;
+  display: none;
+}
+.checker-panel.show { display: block; animation: fi 0.5s ease; }
+@keyframes fi { from{opacity:0;transform:translateY(10px)} to{opacity:1;transform:translateY(0)} }
+.check-row { margin-bottom: 16px; padding-bottom: 16px; border-bottom: 1px solid rgba(255,255,255,0.08); }
+.check-row:last-child { border-bottom: none; margin-bottom: 0; }
+.check-q { color: #34d399; font-weight: bold; margin-bottom: 8px; font-size: 1.02em; }
+.radio-group { display: flex; gap: 14px; flex-wrap: wrap; }
+.radio-opt {
+  background: rgba(255,255,255,0.07);
+  border: 2px solid rgba(255,255,255,0.15);
+  border-radius: 10px;
+  padding: 8px 16px;
+  cursor: pointer;
+  transition: all 0.3s;
+  font-size: 0.95em;
+}
+.radio-opt:hover { border-color: #34d399; }
+.radio-opt.sel-yes { border-color: #34d399; background: rgba(52,211,153,0.18); color: #34d399; }
+.radio-opt.sel-no { border-color: #f87171; background: rgba(248,113,113,0.18); color: #f87171; }
+.btn { background: linear-gradient(135deg, #34d399, #059669); color: #064e3b; border: none; border-radius: 25px; padding: 13px 32px; font-size: 1.05em; cursor: pointer; transition: all 0.3s; font-family: inherit; font-weight: bold; margin: 6px 5px; }
+.btn:hover { transform: translateY(-2px); box-shadow: 0 8px 20px rgba(52,211,153,0.4); }
+.center { text-align: center; margin-top: 16px; }
+.done-box { background: rgba(52,211,153,0.1); border: 2px solid rgba(52,211,153,0.3); border-radius: 15px; padding: 22px; text-align: center; display: none; margin-top: 18px; }
+.topic-select { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin: 14px 0; }
+.tcard { background: rgba(255,255,255,0.06); border: 2px solid rgba(255,255,255,0.13); border-radius: 13px; padding: 15px; cursor: pointer; transition: all 0.3s; }
+.tcard:hover { border-color: #34d399; }
+.tcard.sel { border-color: #34d399; background: rgba(52,211,153,0.13); }
+.tcard-title { font-weight: bold; color: #34d399; margin-bottom: 4px; }
+.tcard-hint { font-size: 0.88em; color: rgba(255,255,255,0.6); }
+.chips-area { min-height: 40px; border: 1px dashed rgba(52,211,153,0.3); border-radius: 8px; padding: 8px; margin-bottom: 12px; display: flex; flex-wrap: wrap; align-items: center; gap: 5px; }
+.chips-label { color: rgba(255,255,255,0.5); font-size:0.88em; }
+</style>
+</head>
+<body>
+<div class="header">
+  <h1>🪜 سلّم الروابط | סולם הקישורים</h1>
+  <div class="subtitle">مجلس 5 – فقرة بلا قفزات | מפגש 5 – פסקה ללא קפיצות</div>
+  <div class="badge">رِيم</div>
+</div>
+
+<!-- Connectors reference panel -->
+<div style="background:rgba(255,255,255,0.06);border-radius:16px;padding:22px;margin-bottom:22px">
+  <div class="section-title">📚 صندوق الروابط — اضغطي لإضافتها للنص | ארגז הקישורים — לחצי להוסיף לטקסט</div>
+  <div class="connectors-panel" id="connPanel">
+    <div class="conn-card" onclick="insertConn(this,'لأن','li\'anna','כי/מכיוון ש','סיבה')">
+      <div class="conn-ar">لأن</div><div class="conn-tr">li\'anna</div><div class="conn-he">כי / מכיוון ש</div><div class="conn-type">سبب | סיבה</div>
+    </div>
+    <div class="conn-card" onclick="insertConn(this,'لذلك','lidhālika','לכן / ולפיכך','תוצאה')">
+      <div class="conn-ar">لذلك</div><div class="conn-tr">lidhālika</div><div class="conn-he">לכן / ולפיכך</div><div class="conn-type">نتيجة | תוצאה</div>
+    </div>
+    <div class="conn-card" onclick="insertConn(this,'بالإضافة إلى ذلك','bil-iḍāfa','בנוסף לכך','הוספה')">
+      <div class="conn-ar">بالإضافة</div><div class="conn-tr">bil-iḍāfa</div><div class="conn-he">בנוסף לכך</div><div class="conn-type">إضافة | הוספה</div>
+    </div>
+    <div class="conn-card" onclick="insertConn(this,'بالمقابل','bil-muqābil','לעומת זאת','ניגוד')">
+      <div class="conn-ar">بالمقابل</div><div class="conn-tr">bil-muqābil</div><div class="conn-he">לעומת זאת</div><div class="conn-type">تناقض | ניגוד</div>
+    </div>
+    <div class="conn-card" onclick="insertConn(this,'أما','ammā','ואילו / אשר ל','הבחנה')">
+      <div class="conn-ar">أما</div><div class="conn-tr">ammā</div><div class="conn-he">ואילו / אשר ל</div><div class="conn-type">تمييز | הבחנה</div>
+    </div>
+    <div class="conn-card" onclick="insertConn(this,'على الرغم من','\'alā l-raġm','למרות ש','ויתור')">
+      <div class="conn-ar">على الرغم</div><div class="conn-tr">\'alā raġm</div><div class="conn-he">למרות ש</div><div class="conn-type">تنازل | ויתור</div>
+    </div>
+    <div class="conn-card" onclick="insertConn(this,'وبالتالي','wa-bit-tālī','ובכך / ועל כן','סיכום')">
+      <div class="conn-ar">وبالتالي</div><div class="conn-tr">wa-bit-tālī</div><div class="conn-he">ובכך / ועל כן</div><div class="conn-type">خلاصة | סיכום</div>
+    </div>
+    <div class="conn-card" onclick="insertConn(this,'من ناحية أخرى','min nāḥiya ukhrā','מצד שני','צד שני')">
+      <div class="conn-ar">من ناحية</div><div class="conn-tr">min nāḥiya</div><div class="conn-he">מצד שני</div><div class="conn-type">مقابلة | השוואה</div>
+    </div>
+  </div>
+</div>
+
+<!-- Topic selection -->
+<div style="background:rgba(255,255,255,0.06);border-radius:16px;padding:22px;margin-bottom:20px">
+  <div class="section-title">🎯 اختاري الموضوع | בחרי נושא</div>
+  <div class="topic-select">
+    <div class="tcard" onclick="pickTopic(this,'الدراسة والمستقبل','כיצד הלימודים משפיעים על עתידנו — הביעי עמדה')">
+      <div class="tcard-title">📘 الدراسة والمستقبل</div><div class="tcard-hint">לימודים ועתיד</div>
+    </div>
+    <div class="tcard" onclick="pickTopic(this,'التكنولوجيا والمجتمع','כיצד הטכנולוגיה משנה את חיינו — יתרונות וחסרונות')">
+      <div class="tcard-title">📱 التكنولوجيا والمجتمع</div><div class="tcard-hint">טכנולוגיה וחברה</div>
+    </div>
+    <div class="tcard" onclick="pickTopic(this,'الهوية والانتماء','כיצד אנו מגדירים את עצמנו — זהות ושייכות')">
+      <div class="tcard-title">🌐 الهوية والانتماء</div><div class="tcard-hint">זהות ושייכות</div>
+    </div>
+    <div class="tcard" onclick="pickTopic(this,'حرية التعبير','גבולות חופש הביטוי — מתי הוא מוצדק?')">
+      <div class="tcard-title">🗣️ حرية التعبير</div><div class="tcard-hint">חופש הביטוי</div>
+    </div>
+  </div>
+</div>
+
+<!-- Writing zone -->
+<div class="writing-zone">
+  <div class="section-title">✍️ اكتبي فقرة تستخدمين فيها 3 روابط على الأقل | כתבי פסקה עם לפחות 3 קישורים</div>
+  <div class="instruction">
+    الموضوع المختار: <strong id="topicDisplay" style="color:#34d399">—</strong><br>
+    الهدف: كتابة فقرة مترابطة تُظهر العلاقة المنطقية بين الجمل.<br>
+    מטרה: פסקה קוהרנטית המראה קשר לוגי בין המשפטים.
+  </div>
+
+  <div>
+    <div style="font-size:0.9em;color:rgba(255,255,255,0.5);margin-bottom:6px">الروابط المُضافة | קישורים שנוספו:</div>
+    <div class="chips-area" id="chipsArea"><span class="chips-label">اضغطي على رابط لإضافته | לחצי על קישור להוספה</span></div>
+  </div>
+
+  <textarea id="mainText" rows="8" placeholder="اكتبي فقرتك هنا — استخدمي الروابط من الصندوق أعلاه... | כתבי את פסקתך כאן — השתמשי בקישורים מהארגז..."></textarea>
+  <div style="color:rgba(255,255,255,0.45);font-size:0.88em;margin-top:5px" id="wc">0 كلمة | 0 מילים</div>
+
+  <div class="center"><button class="btn" onclick="openChecker()">تحقق من الروابط ✓ | בדיקת קישורים ✓</button></div>
+</div>
+
+<!-- Self-check -->
+<div class="checker-panel" id="checkerPanel">
+  <div class="section-title">🔍 فحص الروابط | בדיקת הקישורים</div>
+  <div class="instruction">اقرئي كل جملة تحتوي على رابط واسألي نفسك: | קראי כל משפט עם קישור ושאלי את עצמך:</div>
+
+  <div id="checkRows"></div>
+
+  <div class="center"><button class="btn" onclick="finishCheck()">اكتملت البدقة ✓ | הבדיקה הושלמה ✓</button></div>
+
+  <div class="done-box" id="doneBox">
+    <div style="font-size:2.2em;margin-bottom:10px">🌟</div>
+    <strong style="font-size:1.15em">ممتاز! فقرة مترابطة ومنطقية | מצוין! פסקה קוהרנטית ולוגית</strong>
+    <div style="color:rgba(255,255,255,0.65);margin:10px 0;font-size:0.95em">
+      الروابط هي "مسارات" تمنع القفز بين الأفكار<br>
+      קישורים הם "מסילות" שמונעות קפיצות בין רעיונות
+    </div>
+    <div style="margin-top:16px;background:rgba(255,255,255,0.06);border-radius:12px;padding:16px;text-align:right">
+      <div style="color:#34d399;font-weight:bold;margin-bottom:8px">فقرتك النهائية: | הפסקה הסופית שלך:</div>
+      <div id="finalPara" style="line-height:1.9;font-size:1.05em;white-space:pre-wrap"></div>
+    </div>
+    <div style="margin-top:16px"><button class="btn" onclick="location.reload()">جرّبي نصًا جديدًا | נסי טקסט חדש</button></div>
+  </div>
+</div>
+
+<script>
+let usedConns = [];
+let selectedTopic = '';
+
+function insertConn(el, ar, tr, he, type) {
+  if (el.classList.contains('used')) return;
+  el.classList.add('used');
+  usedConns.push(ar);
+  const chips = document.getElementById('chipsArea');
+  const placeholder = chips.querySelector('.chips-label');
+  if (placeholder) placeholder.remove();
+  chips.innerHTML += `<span class="inserted-chip">${ar} (${he})</span>`;
+
+  const ta = document.getElementById('mainText');
+  const pos = ta.selectionStart;
+  const val = ta.value;
+  ta.value = val.slice(0,pos) + ar + ' ' + val.slice(pos);
+  ta.focus();
+  ta.selectionStart = ta.selectionEnd = pos + ar.length + 1;
+}
+
+function pickTopic(el, ar, he) {
+  document.querySelectorAll('.tcard').forEach(c=>c.classList.remove('sel'));
+  el.classList.add('sel');
+  selectedTopic = ar;
+  document.getElementById('topicDisplay').textContent = ar + ' | ' + he;
+}
+
+document.addEventListener('DOMContentLoaded', () => {
+  document.getElementById('mainText').addEventListener('input', function() {
+    const w = this.value.trim().split(/\s+/).filter(x=>x).length;
+    document.getElementById('wc').textContent = w+' كلمة | '+w+' מילים';
+  });
+});
+
+function openChecker() {
+  const text = document.getElementById('mainText').value.trim();
+  if (text.length < 40) {
+    alert('اكتبي فقرة أطول\nכתבי פסקה ארוכה יותר');
+    return;
+  }
+  if (usedConns.length < 3) {
+    alert('يجب استخدام 3 روابط على الأقل\nיש להשתמש בלפחות 3 קישורים');
+    return;
+  }
+
+  const rows = document.getElementById('checkRows');
+  rows.innerHTML = '';
+  usedConns.slice(0,5).forEach((conn, i) => {
+    rows.innerHTML += `<div class="check-row">
+      <div class="check-q">الرابط: <span style="color:#34d399;font-weight:bold">${conn}</span> — هل يربط الأفكار فعلًا? | האם הקישור מחבר רעיונות באמת?</div>
+      <div class="radio-group">
+        <div class="radio-opt" onclick="pickCheck(this,'yes',${i})">✅ نعم، يربط | כן, מחבר</div>
+        <div class="radio-opt" onclick="pickCheck(this,'no',${i})">🔄 يمكن تحسينه | ניתן לשפר</div>
+      </div>
+    </div>`;
+  });
+
+  document.getElementById('checkerPanel').classList.add('show');
+  document.getElementById('checkerPanel').scrollIntoView({behavior:'smooth'});
+}
+
+function pickCheck(el, val, idx) {
+  const group = el.parentElement.querySelectorAll('.radio-opt');
+  group.forEach(o => { o.classList.remove('sel-yes','sel-no'); });
+  el.classList.add(val === 'yes' ? 'sel-yes' : 'sel-no');
+}
+
+function finishCheck() {
+  document.getElementById('finalPara').textContent = document.getElementById('mainText').value.trim();
+  document.getElementById('doneBox').style.display = 'block';
+  document.getElementById('doneBox').scrollIntoView({behavior:'smooth'});
+}
+</script>
+</body>
+</html>

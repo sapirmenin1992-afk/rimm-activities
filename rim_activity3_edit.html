@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>פעילות 3 – التصحيح الذكي</title>
+<style>
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+  font-family: 'Segoe UI', Tahoma, Arial, sans-serif;
+  background: linear-gradient(135deg, #1a0a2e, #2d1b4e, #1a0a2e);
+  min-height: 100vh;
+  color: #fff;
+  padding: 20px;
+}
+.header {
+  text-align: center;
+  padding: 28px;
+  background: rgba(255,255,255,0.07);
+  border-radius: 20px;
+  margin-bottom: 25px;
+  border: 1px solid rgba(255,255,255,0.12);
+}
+.header h1 { font-size: 1.9em; color: #c084fc; margin-bottom: 8px; }
+.subtitle { color: #a8c0ff; }
+.badge { background: #c084fc; color: #1a0a2e; display: inline-block; padding: 5px 22px; border-radius: 20px; margin-top: 10px; font-weight: bold; font-size: 1.15em; }
+.card {
+  background: rgba(255,255,255,0.07);
+  border: 1px solid rgba(255,255,255,0.12);
+  border-radius: 20px;
+  padding: 28px;
+  margin-bottom: 20px;
+}
+.section-title { color: #c084fc; font-size: 1.15em; font-weight: bold; margin: 0 0 16px; }
+textarea {
+  width: 100%;
+  background: rgba(255,255,255,0.09);
+  border: 2px solid rgba(255,255,255,0.16);
+  border-radius: 12px;
+  color: #fff;
+  font-size: 1.1em;
+  padding: 14px;
+  resize: vertical;
+  font-family: inherit;
+  direction: rtl;
+  line-height: 1.75;
+  transition: border-color 0.3s;
+}
+textarea:focus { outline: none; border-color: #c084fc; }
+textarea::placeholder { color: rgba(255,255,255,0.35); }
+.correction-types { display: grid; grid-template-columns: 1fr; gap: 12px; margin: 16px 0; }
+.ctype {
+  background: rgba(255,255,255,0.06);
+  border: 2px solid rgba(255,255,255,0.13);
+  border-radius: 14px;
+  padding: 18px 22px;
+  cursor: pointer;
+  transition: all 0.3s;
+  display: flex;
+  align-items: flex-start;
+  gap: 15px;
+}
+.ctype:hover { border-color: #c084fc; background: rgba(192,132,252,0.1); }
+.ctype.sel { border-color: #c084fc; background: rgba(192,132,252,0.18); }
+.ctype-icon { font-size: 1.8em; flex-shrink: 0; margin-top: 2px; }
+.ctype-text strong { color: #c084fc; display: block; margin-bottom: 4px; font-size: 1.05em; }
+.ctype-text span { color: rgba(255,255,255,0.65); font-size: 0.92em; line-height: 1.5; }
+.instruction {
+  background: rgba(192,132,252,0.1);
+  border-right: 4px solid #c084fc;
+  padding: 14px 18px;
+  border-radius: 0 10px 10px 0;
+  margin: 14px 0;
+  color: #dde8ff;
+  line-height: 1.7;
+}
+.btn { background: linear-gradient(135deg, #c084fc, #9333ea); color: #fff; border: none; border-radius: 25px; padding: 13px 32px; font-size: 1.05em; cursor: pointer; transition: all 0.3s; font-family: inherit; font-weight: bold; margin: 6px 5px; }
+.btn:hover { transform: translateY(-2px); box-shadow: 0 8px 20px rgba(192,132,252,0.4); }
+.center { text-align: center; margin-top: 16px; }
+.correction-workspace {
+  display: none;
+  animation: fi 0.5s ease;
+}
+.correction-workspace.show { display: block; }
+@keyframes fi { from{opacity:0;transform:translateY(10px)} to{opacity:1;transform:translateY(0)} }
+.example-box {
+  background: rgba(255,255,255,0.05);
+  border: 1px solid rgba(255,255,255,0.1);
+  border-radius: 12px;
+  padding: 16px;
+  margin: 12px 0;
+  font-size: 1.05em;
+  line-height: 1.8;
+  color: #dde8ff;
+}
+.color-legend { display: flex; gap: 15px; flex-wrap: wrap; margin: 12px 0; }
+.legend-item { display: flex; align-items: center; gap: 7px; font-size: 0.9em; }
+.legend-dot { width: 14px; height: 14px; border-radius: 50%; flex-shrink: 0; }
+.color-yellow { background: #fbbf24; }
+.color-red { background: #f87171; }
+.color-green { background: #34d399; }
+.done-card {
+  background: rgba(192,132,252,0.1);
+  border: 2px solid rgba(192,132,252,0.3);
+  border-radius: 16px;
+  padding: 24px;
+  text-align: center;
+  display: none;
+  margin-top: 18px;
+  animation: fi 0.5s ease;
+}
+.reflect-q { color: #c084fc; font-weight: bold; margin: 14px 0 7px; font-size: 1.02em; }
+.color-mark { display: inline-block; padding: 2px 8px; border-radius: 5px; margin: 2px; font-weight: bold; }
+.yellow { background: rgba(251,191,36,0.25); color: #fbbf24; }
+.red-mark { background: rgba(248,113,113,0.25); color: #f87171; }
+.green-mark { background: rgba(52,211,153,0.25); color: #34d399; }
+</style>
+</head>
+<body>
+<div class="header">
+  <h1>✏️ تصحيح ذكي | תיקון חכם</h1>
+  <div class="subtitle">مجلس 3 – تعلّمي التصحيح الذاتي المُركَّز | מפגש 3 – תיקון עצמי ממוקד</div>
+  <div class="badge">رِيم</div>
+</div>
+
+<!-- שלב 1: כתיבה -->
+<div class="card" id="step1">
+  <div class="section-title">📝 الخطوة 1: اكتبي فقرة قصيرة | שלב 1: כתבי פסקה קצרה</div>
+  <div class="instruction">
+    اكتبي 6-7 أسطر حول موضوع اختاره المعلم/ة. لا تُصحّحي الآن — اكتبي بحرية.<br>
+    כתבי 6-7 שורות בנושא שהמורה בחרה. אל תתקני עכשיו — כתבי בחופשיות.
+  </div>
+  <textarea id="writingInput" rows="8" style="min-height:190px" placeholder="اكتبي هنا بحرية... | כתבי כאן בחופשיות..."></textarea>
+  <div class="center"><button class="btn" onclick="showCorrectionChoice()">انتهيت من الكتابة ✓ | סיימתי לכתוב ✓</button></div>
+</div>
+
+<!-- שלב 2: בחירת סוג תיקון -->
+<div class="card" id="step2" style="display:none">
+  <div class="section-title">🎯 الخطوة 2: اختاري نوع التصحيح الواحد | שלב 2: בחרי סוג תיקון אחד</div>
+  <div class="instruction">
+    <strong>قاعدة مهمة: نوع واحد فقط!</strong> لا تصحّحي كل شيء — ركّزي.<br>
+    <strong>כלל חשוב: סוג אחד בלבד!</strong> אל תתקני הכל — התמקדי.
+  </div>
+  <div class="correction-types">
+    <div class="ctype" onclick="selectType(this,'gender','التطابق في الجنس والعدد','التحقق من تطابق المذكر والمؤنث والمفرد والجمع بين الاسم والصفة والفعل','התאמות מין ומספר','בדיקת התאמה בין זכר/נקבה ויחיד/רבים')">
+      <div class="ctype-icon">⚖️</div>
+      <div class="ctype-text">
+        <strong>التطابق في الجنس والعدد | התאמות מין ומספר</strong>
+        <span>مذكر/مؤنث، مفرد/جمع | זכר/נקבה, יחיד/רבים</span>
+      </div>
+    </div>
+    <div class="ctype" onclick="selectType(this,'verb','صيغة الفعل','تصحيح البنى والضمائر والسوابق واللواحق الخاطئة في الفعل','צורת הפועל','תיקון בניינים, גופים וסיומות שגויות')">
+      <div class="ctype-icon">🔧</div>
+      <div class="ctype-text">
+        <strong>صيغة الفعل | צורת הפועל</strong>
+        <span>أوزان، ضمائر، لواحق | בניינים, גופים, סיומות</span>
+      </div>
+    </div>
+    <div class="ctype" onclick="selectType(this,'spelling','الكتابة الإملائية','تصحيح 3 كلمات كتابتها غير صحيحة في الفصحى','כתיב','תיקון 3 מילים שכתיבן שגויה בערבית ספרותית')">
+      <div class="ctype-icon">🔤</div>
+      <div class="ctype-text">
+        <strong>الكتابة الإملائية | כתיב</strong>
+        <span>3 كلمات فقط | 3 מילים בלבד</span>
+      </div>
+    </div>
+  </div>
+  <div class="center"><button class="btn" id="typeBtn" onclick="startCorrection()" disabled>ابدئي التصحيح → | התחילי לתקן →</button></div>
+</div>
+
+<!-- שלב 3: ביצוע התיקון -->
+<div class="correction-workspace" id="step3">
+  <div class="card">
+    <div class="section-title" id="corrTitle">✏️ التصحيح | תיקון</div>
+
+    <div class="instruction" id="corrInstruction"></div>
+
+    <div class="color-legend">
+      <div class="legend-item"><div class="legend-dot color-yellow"></div>سطّري الخطأ | סמני שגיאה</div>
+      <div class="legend-item"><div class="legend-dot color-red"></div>أشيري إلى ما هو خاطئ | הצביעי על הבעיה</div>
+      <div class="legend-item"><div class="legend-dot color-green"></div>الشكل الصحيح | הצורה הנכונה</div>
+    </div>
+
+    <div class="section-title" style="margin-top:16px">📄 النص الأصلي | הטקסט המקורי:</div>
+    <div class="example-box" id="originalText"></div>
+
+    <div class="section-title" style="margin-top:16px">🖊️ اكتبي النص بعد التصحيح | כתבי את הטקסט לאחר התיקון:</div>
+    <textarea id="correctedText" rows="8" style="min-height:190px" placeholder="انسخي النص وصحّحي نوع الخطأ الذي اخترتِه فقط... | העתיקי את הטקסט ותקני רק את סוג השגיאה שבחרת..."></textarea>
+
+    <div class="section-title" style="margin-top:16px">🔴 ما الذي صحّحتِه؟ | מה תיקנת?</div>
+    <textarea id="whatFixed" rows="3" placeholder="كتبتُ... وصحّحتُها إلى... لأن... | כתבתי... ותיקנתי ל... כי..."></textarea>
+
+    <div class="center"><button class="btn" onclick="finishCorrection()">اكتملت ✓ | הושלם ✓</button></div>
+  </div>
+
+  <div class="done-card" id="doneCard">
+    <div style="font-size:2.5em;margin-bottom:10px">⭐</div>
+    <strong style="font-size:1.15em">أحسنتِ! تصحيح مُركَّز وذكي | מצוין! תיקון ממוקד וחכם</strong>
+    <div style="color:rgba(255,255,255,0.6);margin:10px 0;font-size:0.95em">
+      التصحيح خطوة بخطوة أفضل من تصحيح كل شيء دفعة واحدة<br>
+      תיקון צעד אחר צעד טוב יותר מלתקן הכל בבת אחת
+    </div>
+    <div class="reflect-q">🤔 ما الخطأ الذي يتكرر عندي أكثر? | איזו שגיאה חוזרת אצלי הכי הרבה?</div>
+    <textarea rows="2" placeholder="سطر واحد... | שורה אחת..."></textarea>
+    <div class="reflect-q" style="margin-top:12px">🎯 ما الذي سأتحقق منه أولًا في المرة القادمة? | מה אבדוק ראשון בפעם הבאה?</div>
+    <textarea rows="2" placeholder="سطر واحد... | שורה אחת..."></textarea>
+    <div class="center" style="margin-top:16px">
+      <button class="btn" onclick="location.reload()">جرّبي مرة أخرى | נסי שוב</button>
+    </div>
+  </div>
+</div>
+
+<script>
+let selectedType = null;
+
+function showCorrectionChoice() {
+  const txt = document.getElementById('writingInput').value.trim();
+  if (txt.length < 30) {
+    alert('اكتبي فقرة أطول\nכתבי פסקה ארוכה יותר');
+    return;
+  }
+  document.getElementById('step2').style.display = 'block';
+  document.getElementById('step2').scrollIntoView({behavior:'smooth'});
+}
+
+function selectType(el, type, arTitle, arDesc, heTitle, heDesc) {
+  document.querySelectorAll('.ctype').forEach(c=>c.classList.remove('sel'));
+  el.classList.add('sel');
+  selectedType = {type, arTitle, arDesc, heTitle, heDesc};
+  document.getElementById('typeBtn').disabled = false;
+}
+
+function startCorrection() {
+  if (!selectedType) return;
+  const origText = document.getElementById('writingInput').value.trim();
+  document.getElementById('originalText').textContent = origText;
+  document.getElementById('corrTitle').textContent = `✏️ ${selectedType.arTitle} | ${selectedType.heTitle}`;
+
+  let instr = '';
+  if (selectedType.type === 'gender') {
+    instr = `<span class="color-mark yellow">المهمة: ابحثي عن أخطاء التطابق في المذكر/المؤنث والمفرد/الجمع | חפשי שגיאות התאמה בזכר/נקבה ויחיד/רבים</span><br>
+    مثال: <span class="color-mark red-mark">الطالبة ذهب</span> → <span class="color-mark green-mark">الطالبة ذهبتْ</span>`;
+  } else if (selectedType.type === 'verb') {
+    instr = `<span class="color-mark yellow">المهمة: ابحثي عن أخطاء في صيغة الأفعال | חפשי שגיאות בצורת הפעלים</span><br>
+    مثال: <span class="color-mark red-mark">أنا يكتب</span> → <span class="color-mark green-mark">أنا أكتب</span>`;
+  } else {
+    instr = `<span class="color-mark yellow">المهمة: ابحثي عن 3 كلمات كتابتها خاطئة | חפשי 3 מילים שכתיבן שגוי</span><br>
+    مثال: <span class="color-mark red-mark">إنسان (إملاء خاطئ)</span> → <span class="color-mark green-mark">الشكل الصحيح</span>`;
+  }
+  document.getElementById('corrInstruction').innerHTML = instr;
+  document.getElementById('step3').classList.add('show');
+  document.getElementById('step3').scrollIntoView({behavior:'smooth'});
+}
+
+function finishCorrection() {
+  const corrected = document.getElementById('correctedText').value.trim();
+  const whatFixed = document.getElementById('whatFixed').value.trim();
+  if (corrected.length < 20 || whatFixed.length < 10) {
+    alert('أكملي التصحيح والشرح\nהשלימי את התיקון וההסבר');
+    return;
+  }
+  document.getElementById('doneCard').style.display = 'block';
+  document.getElementById('doneCard').scrollIntoView({behavior:'smooth'});
+}
+</script>
+</body>
+</html>

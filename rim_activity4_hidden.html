@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>פעילות 4 – الصريح والضمني</title>
+<style>
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+  font-family: 'Segoe UI', Tahoma, Arial, sans-serif;
+  background: linear-gradient(135deg, #0d1b2a, #1b2838, #162032);
+  min-height: 100vh;
+  color: #fff;
+  padding: 20px;
+}
+.header {
+  text-align: center;
+  padding: 28px;
+  background: rgba(255,255,255,0.07);
+  border-radius: 20px;
+  margin-bottom: 25px;
+  border: 1px solid rgba(255,255,255,0.12);
+}
+.header h1 { font-size: 1.85em; color: #fb923c; margin-bottom: 8px; }
+.subtitle { color: #a8c0ff; }
+.badge { background: #fb923c; color: #0d1b2a; display: inline-block; padding: 5px 22px; border-radius: 20px; margin-top: 10px; font-weight: bold; font-size: 1.15em; }
+.progress-bar { background: rgba(255,255,255,0.1); border-radius: 10px; height: 8px; margin-bottom: 22px; overflow: hidden; }
+.progress-fill { background: linear-gradient(90deg, #fb923c, #fbbf24); height: 100%; border-radius: 10px; transition: width 0.6s ease; }
+.card { background: rgba(255,255,255,0.07); border: 1px solid rgba(255,255,255,0.12); border-radius: 20px; padding: 28px; margin-bottom: 20px; display: none; animation: fi 0.5s ease; }
+.card.active { display: block; }
+@keyframes fi { from{opacity:0;transform:translateY(10px)} to{opacity:1;transform:translateY(0)} }
+.step-title { font-size: 1.3em; font-weight: bold; color: #fb923c; margin-bottom: 16px; display: flex; align-items: center; gap: 12px; }
+.step-num { background: #fb923c; color: #0d1b2a; border-radius: 50%; width: 36px; height: 36px; display: flex; align-items: center; justify-content: center; font-weight: bold; flex-shrink: 0; }
+.text-passage {
+  background: rgba(251,146,60,0.08);
+  border: 2px solid rgba(251,146,60,0.25);
+  border-radius: 15px;
+  padding: 22px;
+  font-size: 1.15em;
+  line-height: 2;
+  direction: rtl;
+  text-align: right;
+  margin: 16px 0;
+}
+.instruction { background: rgba(251,146,60,0.08); border-right: 4px solid #fb923c; padding: 14px 18px; border-radius: 0 10px 10px 0; margin: 14px 0; color: #dde8ff; line-height: 1.7; }
+.layer-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin: 18px 0; }
+.layer-card {
+  border-radius: 15px;
+  padding: 20px;
+  border: 2px solid;
+}
+.layer-explicit { background: rgba(251,146,60,0.1); border-color: rgba(251,146,60,0.35); }
+.layer-implicit { background: rgba(168,192,255,0.08); border-color: rgba(168,192,255,0.3); }
+.layer-label { font-weight: bold; font-size: 1.05em; margin-bottom: 10px; display: flex; align-items: center; gap: 8px; }
+.layer-explicit .layer-label { color: #fb923c; }
+.layer-implicit .layer-label { color: #a8c0ff; }
+textarea {
+  width: 100%;
+  background: rgba(255,255,255,0.09);
+  border: 2px solid rgba(255,255,255,0.16);
+  border-radius: 12px;
+  color: #fff;
+  font-size: 1.05em;
+  padding: 12px;
+  resize: vertical;
+  font-family: inherit;
+  direction: rtl;
+  line-height: 1.7;
+  transition: border-color 0.3s;
+}
+textarea:focus { outline: none; border-color: #fb923c; }
+textarea::placeholder { color: rgba(255,255,255,0.35); }
+.answer-template { margin: 18px 0; }
+.template-row { margin-bottom: 16px; }
+.template-label { color: #fb923c; font-weight: bold; margin-bottom: 8px; font-size: 1.05em; display: flex; align-items: center; gap: 8px; }
+.template-start {
+  background: rgba(251,146,60,0.15);
+  border: 1px solid rgba(251,146,60,0.3);
+  border-radius: 8px;
+  padding: 8px 14px;
+  color: #fb923c;
+  font-weight: bold;
+  margin-bottom: 7px;
+  font-size: 1.05em;
+  display: inline-block;
+}
+.btn { background: linear-gradient(135deg, #fb923c, #ea580c); color: #fff; border: none; border-radius: 25px; padding: 13px 32px; font-size: 1.05em; cursor: pointer; transition: all 0.3s; font-family: inherit; font-weight: bold; margin: 6px 5px; }
+.btn:hover { transform: translateY(-2px); box-shadow: 0 8px 20px rgba(251,146,60,0.4); }
+.center { text-align: center; margin-top: 16px; }
+.passage-selector { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin: 16px 0; }
+.pcard { background: rgba(255,255,255,0.06); border: 2px solid rgba(255,255,255,0.13); border-radius: 14px; padding: 16px; cursor: pointer; transition: all 0.3s; }
+.pcard:hover { border-color: #fb923c; }
+.pcard.sel { border-color: #fb923c; background: rgba(251,146,60,0.13); }
+.pcard-title { color: #fb923c; font-weight: bold; margin-bottom: 6px; }
+.pcard-preview { font-size: 0.88em; color: rgba(255,255,255,0.6); line-height: 1.5; }
+.done-box { background: rgba(251,146,60,0.1); border: 2px solid rgba(251,146,60,0.3); border-radius: 15px; padding: 22px; text-align: center; display: none; margin-top: 16px; animation: fi 0.5s ease; }
+</style>
+</head>
+<body>
+<div class="header">
+  <h1>🔎 الصريح والضمني | מסר גלוי ומסר סמוי</h1>
+  <div class="subtitle">مجلس 4 – تدقيق الإجابات المفتوحة | מפגש 4 – לדייק תשובות פתוחות</div>
+  <div class="badge">رِيم</div>
+</div>
+<div class="progress-bar"><div class="progress-fill" id="prog" style="width:0%"></div></div>
+
+<!-- Step 1: Choose passage -->
+<div class="card active" id="s1">
+  <div class="step-title"><div class="step-num">1</div>اختاري نصًا | בחרי טקסט</div>
+  <div class="passage-selector">
+    <div class="pcard" onclick="selectPassage(this,1)">
+      <div class="pcard-title">📱 التواصل الاجتماعي</div>
+      <div class="pcard-preview">نص عن تأثير وسائل التواصل على العلاقات الإنسانية...</div>
+    </div>
+    <div class="pcard" onclick="selectPassage(this,2)">
+      <div class="pcard-title">📚 التعليم والمستقبل</div>
+      <div class="pcard-preview">نص عن دور التعليم في تحقيق الأحلام...</div>
+    </div>
+    <div class="pcard" onclick="selectPassage(this,3)">
+      <div class="pcard-title">🌍 البيئة والأجيال</div>
+      <div class="pcard-preview">نص عن مسؤوليتنا تجاه البيئة والأجيال القادمة...</div>
+    </div>
+    <div class="pcard" onclick="selectPassage(this,4)">
+      <div class="pcard-title">🎭 الهوية والانتماء</div>
+      <div class="pcard-preview">نص عن العلاقة بين الهوية الشخصية والمجتمع...</div>
+    </div>
+  </div>
+  <div class="center"><button class="btn" id="nextBtn1" onclick="goTo(2)" disabled>متابعة → | ממשיכה →</button></div>
+</div>
+
+<!-- Step 2: Read and mark -->
+<div class="card" id="s2">
+  <div class="step-title"><div class="step-num">2</div>اقرئي وسطّري | קראי וסמני</div>
+  <div class="text-passage" id="passageText"></div>
+  <div class="instruction">
+    ✏️ وظيفتك:<br>
+    — سطر واحد ـ تحت ما قيل <strong>بشكل مباشر | מה נאמר ישירות</strong><br>
+    — سطران == تحت ما يُفهَم ضمنيًا | <strong>מה מובן מהשורה</strong><br>
+    (ضعي إشارة في ورقة منفصلة أو هنا في مربع التدوين)
+  </div>
+  <div class="layer-grid">
+    <div class="layer-card layer-explicit">
+      <div class="layer-label">☀️ الصريح | גלוי</div>
+      <textarea placeholder="ما الذي نُصَّ عليه مباشرة في النص؟ | מה נאמר ישירות בטקסט?" rows="4"></textarea>
+    </div>
+    <div class="layer-card layer-implicit">
+      <div class="layer-label">🌙 الضمني | סמוי</div>
+      <textarea placeholder="ما الذي يُفهَم ولم يُقَل بشكل مباشر؟ | מה מובן אבל לא נאמר ישירות?" rows="4"></textarea>
+    </div>
+  </div>
+  <div class="center"><button class="btn" onclick="goTo(3)">بنيت الجوابين ✓ | בניתי את שני הצדדים ✓</button></div>
+</div>
+
+<!-- Step 3: Structured answer -->
+<div class="card" id="s3">
+  <div class="step-title"><div class="step-num">3</div>الإجابة المبنية | תשובה בנויה</div>
+  <div class="instruction">
+    اكتبي إجابة بثلاث جمل محددة — استخدمي هذه الصياغات:<br>
+    כתבי תשובה בשלושה משפטים מדויקים — השתמשי בניסוחים הבאים:
+  </div>
+  <div class="answer-template">
+    <div class="template-row">
+      <div class="template-label">🟠 جملة 1 | משפט 1</div>
+      <div class="template-start">صرّح النص بأن... / النص يذكر أن...</div>
+      <textarea id="sent1" rows="3" placeholder="اكملي الجملة بالصريح... | השלימי את המשפט עם המסר הגלוי..."></textarea>
+    </div>
+    <div class="template-row">
+      <div class="template-label">🔵 جملة 2 | משפט 2</div>
+      <div class="template-start">يُفهَم من ذلك أن... / ويتضح ضمنيًا أن...</div>
+      <textarea id="sent2" rows="3" placeholder="اكملي الجملة بالضمني... | השלימי את המשפט עם המסר הסמוי..."></textarea>
+    </div>
+    <div class="template-row">
+      <div class="template-label">🟢 جملة 3 | משפט 3</div>
+      <div class="template-start">لذلك أرى أن... / وبرأيي...</div>
+      <textarea id="sent3" rows="3" placeholder="أضيفي موقفك الشخصي... | הוסיפי את עמדתך האישית..."></textarea>
+    </div>
+  </div>
+  <div class="center"><button class="btn" onclick="checkAnswer()">اكتملت الإجابة ✓ | התשובה הושלמה ✓</button></div>
+
+  <div class="done-box" id="doneBox">
+    <div style="font-size:2.2em;margin-bottom:10px">🎯</div>
+    <strong>ممتاز! إجابة متعددة المستويات | מצוין! תשובה רב-שכבתית</strong>
+    <div style="color:rgba(255,255,255,0.6);margin:10px 0;font-size:0.92em">
+      الفرق بين إجابة متوسطة وإجابة قوية هو الانتباه للضمني<br>
+      ההבדל בין תשובה בינונית לחזקה הוא תשומת הלב למסר הסמוי
+    </div>
+    <div style="margin-top:16px; background:rgba(255,255,255,0.06); border-radius:12px; padding:16px; text-align:right">
+      <div style="color:#fb923c;font-weight:bold;margin-bottom:10px">إجابتك الكاملة: | התשובה המלאה שלך:</div>
+      <div id="fullAnswer" style="line-height:1.9;font-size:1.05em"></div>
+    </div>
+    <div style="margin-top:16px">
+      <button class="btn" onclick="location.reload()">جرّبي نصًا آخر | נסי טקסט אחר</button>
+    </div>
+  </div>
+</div>
+
+<script>
+let cur = 1;
+const passages = {
+  1: `تُشير الدراسات إلى أن الشباب يقضي في المتوسط أربع ساعات يوميًا على وسائل التواصل الاجتماعي. يتواصل هؤلاء مع أصدقائهم، يتابعون الأخبار، ويشاركون لحظاتهم اليومية. في الوقت نفسه، لاحظ الباحثون أن بعض المستخدمين أصبحوا يجدون صعوبة في إجراء محادثات وجهًا لوجه، وأن شعورهم بالوحدة تزايد رغم الاتصال الدائم.`,
+  2: `قال أحد المعلمين لطلابه في بداية العام: "الكتاب الذي تقرأونه اليوم هو الباب الذي ستفتحونه غدًا." لم يفهم كثير من الطلاب معنى هذه الجملة في البداية، لكنهم لاحظوا أن زميلهم الذي كان يقرأ كثيرًا هو من حصل على أعلى الدرجات وأفضل الفرص.`,
+  3: `تشير الأرقام إلى أن درجات الحرارة على كوكبنا ارتفعت بمعدل واحد ونصف درجة مئوية خلال القرن الماضي. تذوب الجليديات، يرتفع مستوى البحار، وتشتد حدة الكوارث الطبيعية. مع ذلك، لا تزال القرارات السياسية الكبرى تتأخر، والاستهلاك العالمي يتزايد.`,
+  4: `تحمل كل شخص في داخله هويات متعددة: لغة أمه، أغاني طفولته، طعام جدته، وأحلامه التي تشكّلت بين جدران بيته. حين يهاجر الإنسان أو ينتقل إلى مجتمع مختلف، يجد نفسه أمام خيار: أن يحافظ على هذه الهويات أم أن يتكيّف مع ما يحيط به.`
+};
+
+function selectPassage(el, num) {
+  document.querySelectorAll('.pcard').forEach(c=>c.classList.remove('sel'));
+  el.classList.add('sel');
+  window._passageNum = num;
+  document.getElementById('nextBtn1').disabled = false;
+}
+
+function goTo(n) {
+  if (n === 2) {
+    document.getElementById('passageText').textContent = passages[window._passageNum];
+    document.getElementById('prog').style.width = '33%';
+  }
+  if (n === 3) {
+    document.getElementById('prog').style.width = '66%';
+  }
+  document.getElementById('s'+cur).classList.remove('active');
+  cur = n;
+  document.getElementById('s'+n).classList.add('active');
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+
+function checkAnswer() {
+  const s1 = document.getElementById('sent1').value.trim();
+  const s2 = document.getElementById('sent2').value.trim();
+  const s3 = document.getElementById('sent3').value.trim();
+  if (s1.length < 15 || s2.length < 15 || s3.length < 15) {
+    alert('يرجى إكمال الجمل الثلاث\nאנא השלימי את שלושת המשפטים');
+    return;
+  }
+  document.getElementById('prog').style.width = '100%';
+  document.getElementById('fullAnswer').innerHTML =
+    `<p style="margin-bottom:10px">${s1}</p><p style="margin-bottom:10px">${s2}</p><p>${s3}</p>`;
+  document.getElementById('doneBox').style.display = 'block';
+  document.getElementById('doneBox').scrollIntoView({behavior:'smooth'});
+}
+</script>
+</body>
+</html>

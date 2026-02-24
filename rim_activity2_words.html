@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>פעילות 2 – عائلات الكلمات</title>
+<style>
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+  font-family: 'Segoe UI', Tahoma, Arial, sans-serif;
+  background: linear-gradient(135deg, #0f2027, #203a43, #2c5364);
+  min-height: 100vh;
+  color: #fff;
+  padding: 20px;
+}
+.header {
+  text-align: center;
+  padding: 28px;
+  background: rgba(255,255,255,0.07);
+  border-radius: 20px;
+  margin-bottom: 25px;
+  border: 1px solid rgba(255,255,255,0.12);
+}
+.header h1 { font-size: 1.9em; color: #4ecca3; margin-bottom: 8px; }
+.subtitle { color: #a8c0ff; }
+.badge { background: #4ecca3; color: #0f2027; display: inline-block; padding: 5px 22px; border-radius: 20px; margin-top: 10px; font-weight: bold; font-size: 1.15em; }
+.section-title { color: #a8c0ff; font-size: 1.15em; font-weight: bold; margin: 22px 0 14px; }
+.words-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(185px, 1fr)); gap: 14px; margin-bottom: 25px; }
+.wcard {
+  background: rgba(255,255,255,0.07);
+  border: 2px solid rgba(255,255,255,0.13);
+  border-radius: 15px;
+  padding: 18px;
+  cursor: pointer;
+  transition: all 0.3s;
+  text-align: center;
+}
+.wcard:hover { border-color: #4ecca3; transform: translateY(-3px); }
+.wcard.sel { border-color: #4ecca3; background: rgba(78,204,163,0.14); }
+.w-ar { font-size: 2.1em; font-weight: bold; color: #4ecca3; margin-bottom: 4px; }
+.w-tr { font-size: 0.83em; color: #a8c0ff; font-family: monospace; }
+.w-he { font-size: 0.9em; color: #dde8ff; margin-top: 5px; }
+.builder { display: none; animation: fi 0.5s ease; }
+.builder.show { display: block; }
+@keyframes fi { from{opacity:0;transform:translateY(10px)} to{opacity:1;transform:translateY(0)} }
+.root-box {
+  text-align: center;
+  background: linear-gradient(135deg, #4ecca3, #38b28a);
+  border-radius: 18px;
+  padding: 22px;
+  margin: 18px 0;
+  color: #0f2027;
+}
+.root-letters { font-size: 3em; font-weight: bold; letter-spacing: 18px; }
+.root-label { font-size: 0.88em; margin-top: 5px; opacity: 0.7; }
+.deriv-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin: 18px 0; }
+.dcard {
+  background: rgba(255,255,255,0.07);
+  border: 2px solid rgba(255,255,255,0.13);
+  border-radius: 14px;
+  padding: 18px;
+  text-align: center;
+}
+.dtype { background: rgba(168,192,255,0.18); border-radius: 8px; padding: 3px 12px; font-size: 0.83em; color: #a8c0ff; display: inline-block; margin-bottom: 8px; }
+.dar { font-size: 1.9em; font-weight: bold; color: #fff; margin: 6px 0; }
+.dtr { font-size: 0.82em; color: rgba(255,255,255,0.55); font-family: monospace; }
+.dme { font-size: 0.88em; color: #dde8ff; margin-top: 4px; }
+.sent-area { background: rgba(255,255,255,0.05); border-radius: 15px; padding: 22px; margin: 18px 0; }
+.sent-row { margin-bottom: 18px; padding-bottom: 18px; border-bottom: 1px solid rgba(255,255,255,0.08); }
+.sent-row:last-child { border-bottom: none; margin-bottom: 0; }
+.sent-label { color: #4ecca3; font-weight: bold; margin-bottom: 7px; display: flex; align-items: center; gap: 10px; font-size: 1.05em; }
+.chip { background: rgba(78,204,163,0.2); border: 1px solid rgba(78,204,163,0.4); border-radius: 8px; padding: 2px 11px; font-weight: bold; color: #4ecca3; font-size: 1.1em; }
+textarea {
+  width: 100%;
+  background: rgba(255,255,255,0.09);
+  border: 2px solid rgba(255,255,255,0.16);
+  border-radius: 11px;
+  color: #fff;
+  font-size: 1.05em;
+  padding: 12px;
+  min-height: 58px;
+  resize: vertical;
+  font-family: inherit;
+  direction: rtl;
+  transition: border-color 0.3s;
+}
+textarea:focus { outline: none; border-color: #4ecca3; }
+textarea::placeholder { color: rgba(255,255,255,0.35); }
+.btn { background: linear-gradient(135deg, #4ecca3, #38b28a); color: #0f2027; border: none; border-radius: 25px; padding: 13px 32px; font-size: 1.05em; cursor: pointer; transition: all 0.3s; font-family: inherit; font-weight: bold; margin: 6px 5px; }
+.btn:hover { transform: translateY(-2px); box-shadow: 0 8px 20px rgba(78,204,163,0.4); }
+.btn-back { background: rgba(255,255,255,0.1); color: #fff; border: 1px solid rgba(255,255,255,0.2); }
+.btn-back:hover { box-shadow: none; background: rgba(255,255,255,0.15); }
+.done-box { background: rgba(78,204,163,0.1); border: 2px solid rgba(78,204,163,0.3); border-radius: 14px; padding: 20px; text-align: center; display: none; margin-top: 16px; animation: fi 0.5s ease; }
+.center { text-align: center; margin-top: 16px; }
+.tip { background: rgba(255,159,67,0.1); border: 1px solid rgba(255,159,67,0.3); border-radius: 10px; padding: 14px; margin-top: 14px; color: #ff9f43; font-size: 0.95em; line-height: 1.6; }
+</style>
+</head>
+<body>
+<div class="header">
+  <h1>🌿 عائلات الكلمات | משפחות מילים</h1>
+  <div class="subtitle">مجلس 2 – الوعي الصرفي من خلال الكتابة | מפגש 2 – מודעות מורפולוגית דרך כתיבה</div>
+  <div class="badge">رِيم</div>
+</div>
+
+<div id="selSection">
+  <div class="section-title">📌 اختاري الكلمة المحورية | בחרי מילה מרכזית</div>
+  <div class="words-grid">
+    <div class="wcard" onclick="pick(this,'تأثير','ta\'thīr','השפעה','أ-ث-ر',
+      ['يُؤثِّر','مُؤثِّر','مُتأثِّر','تأثيرات'],
+      ['فعل/פועל','صفة/תואר','مفعول/מושפע','جمع/רבים'],
+      ['yu\'aththir','mu\'aththir','muta\'aththir','ta\'thīrāt'],
+      ['להשפיע','משפיע','מושפע','השפעות'])">
+      <div class="w-ar">تأثير</div><div class="w-tr">ta\'thīr</div><div class="w-he">השפעה</div>
+    </div>
+    <div class="wcard" onclick="pick(this,'علم',\'ilm','ידע/מדע','ع-ل-م',
+      ['يَعلَم','عالِم','مَعلوم','عُلوم'],
+      ['فعل/פועל','صفة/תואר','مفعول/מושפע','جمع/רבים'],
+      ['ya\'lam','\'ālim','ma\'lūm','\'ulūm'],
+      ['לדעת','חכם/מדען','ידוע','מדעים'])">
+      <div class="w-ar">علم</div><div class="w-tr">\'ilm</div><div class="w-he">ידע / מדע</div>
+    </div>
+    <div class="wcard" onclick="pick(this,'تطور','taṭawwur','התפתחות','ط-و-ر',
+      ['يَتطوَّر','مُتطوِّر','التطوير','تطورات'],
+      ['فعل/פועל','صفة/תואר','مصدر/שם פעולה','جمع/רבים'],
+      ['yataṭawwar','mutaṭawwir','al-taṭwīr','taṭawwurāt'],
+      ['להתפתח','מפותח','פיתוח','התפתחויות'])">
+      <div class="w-ar">تطور</div><div class="w-tr">taṭawwur</div><div class="w-he">התפתחות</div>
+    </div>
+    <div class="wcard" onclick="pick(this,'حرية','ḥurriyya','חופש','ح-ر-ر',
+      ['يُحرِّر','حُرّ','مُحرَّر','حريات'],
+      ['فعل/פועל','صفة/תואר','مفعول/מושפע','جمع/רבים'],
+      ['yuḥarrir','ḥurr','muḥarrar','ḥarriyyāt'],
+      ['לשחרר','חופשי','משוחרר','חירויות'])">
+      <div class="w-ar">حرية</div><div class="w-tr">ḥurriyya</div><div class="w-he">חופש / חירות</div>
+    </div>
+    <div class="wcard" onclick="pick(this,'مجتمع','mujtama\'','חברה/קהילה','ج-م-ع',
+      ['يَجتَمِع','مُجتَمِع','اجتماع','مجتمعات'],
+      ['فعل/פועל','صفة/תואר','مصدر/שם פעולה','جمع/רבים'],
+      ['yajtami\'','mujtami\'','ijtimā\'','mujtama\'āt'],
+      ['להתכנס','מאוחד','כינוס/מפגש','קהילות'])">
+      <div class="w-ar">مجتمع</div><div class="w-tr">mujtama\'</div><div class="w-he">חברה / קהילה</div>
+    </div>
+    <div class="wcard" onclick="pick(this,'ثقافة','thaqāfa','תרבות','ث-ق-ف',
+      ['يُثقِّف','مُثقَّف','تثقيف','ثقافات'],
+      ['فعل/פועל','صفة/תואר','مصدر/שם פעולה','جمع/רבים'],
+      ['yuthaqqif','muthaqqaf','tatḥqīf','thaqāfāt'],
+      ['לחנך/לתרבת','משכיל/מתורבת','חינוך','תרבויות'])">
+      <div class="w-ar">ثقافة</div><div class="w-tr">thaqāfa</div><div class="w-he">תרבות</div>
+    </div>
+  </div>
+</div>
+
+<div class="builder" id="builderSection">
+  <div class="root-box">
+    <div style="font-size:0.9em;opacity:0.7;margin-bottom:6px">الجذر الثلاثي | שורש תלת-עיצורי</div>
+    <div class="root-letters" id="rootLetters"></div>
+    <div class="root-label" id="rootLabel"></div>
+  </div>
+
+  <div class="section-title">🔤 مشتقات الكلمة | נגזרות המילה</div>
+  <div class="deriv-grid" id="derivGrid"></div>
+
+  <div class="section-title">✍️ اكتبي 4 جمل — كل جملة تحتوي على مشتق مختلف | כתבי 4 משפטים — כל אחד עם נגזרת שונה</div>
+  <div class="sent-area" id="sentArea"></div>
+
+  <div class="tip">
+    💡 <strong>تذكري | זכרי:</strong> كل مشتق ينقل معنى مختلفًا! استخدمي الكلمة في سياق طبيعي.<br>
+    כל נגזרת מעבירה משמעות שונה! השתמשי במילה בהקשר טבעי.
+  </div>
+
+  <div class="center">
+    <button class="btn btn-back" onclick="goBack()">← اختاري كلمة أخرى | בחרי מילה אחרת</button>
+    <button class="btn" onclick="checkSentences()">تحقق ✓ | בדיקה ✓</button>
+  </div>
+
+  <div class="done-box" id="doneBox">
+    <div style="font-size:2em;margin-bottom:10px">🌟</div>
+    <strong>ممتاز! كتبتِ 4 جمل بمشتقات مختلفة!</strong><br>
+    מצוין! כתבת 4 משפטים עם נגזרות שונות!<br><br>
+    <div style="margin-top:12px;color:rgba(255,255,255,0.7);font-size:0.95em">
+      هذا يساعدك على الكتابة بالفصحى بدقة أكبر | זה עוזר לך לכתוב בערבית ספרותית בדיוק רב יותר
+    </div>
+    <br>
+    <button class="btn" onclick="goBack()">جرّبي كلمة أخرى | נסי מילה נוספת</button>
+  </div>
+</div>
+
+<script>
+function pick(el, word, tr, he, root, derivs, types, derivTr, derivHe) {
+  document.querySelectorAll('.wcard').forEach(c=>c.classList.remove('sel'));
+  el.classList.add('sel');
+  document.getElementById('rootLetters').textContent = root;
+  document.getElementById('rootLabel').textContent = word + ' | ' + he;
+
+  const dg = document.getElementById('derivGrid');
+  dg.innerHTML = '';
+  for (let i=0;i<4;i++) {
+    dg.innerHTML += `<div class="dcard">
+      <div class="dtype">${types[i]}</div>
+      <div class="dar">${derivs[i]}</div>
+      <div class="dtr">${derivTr[i]}</div>
+      <div class="dme">${derivHe[i]}</div>
+    </div>`;
+  }
+
+  const sa = document.getElementById('sentArea');
+  sa.innerHTML = '';
+  for (let i=0;i<4;i++) {
+    sa.innerHTML += `<div class="sent-row">
+      <div class="sent-label">جملة ${i+1} | משפט ${i+1}: <span class="chip">${derivs[i]}</span></div>
+      <textarea placeholder="اكتبي جملة تحتوي على: ${derivs[i]} | כתבי משפט המכיל: ${derivs[i]}" rows="2"></textarea>
+    </div>`;
+  }
+
+  document.getElementById('selSection').style.display = 'none';
+  document.getElementById('builderSection').classList.add('show');
+  document.getElementById('doneBox').style.display = 'none';
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+
+function goBack() {
+  document.getElementById('selSection').style.display = 'block';
+  document.getElementById('builderSection').classList.remove('show');
+  document.querySelectorAll('.wcard').forEach(c=>c.classList.remove('sel'));
+}
+
+function checkSentences() {
+  const tas = document.querySelectorAll('#sentArea textarea');
+  let ok = true;
+  tas.forEach(t => { if (t.value.trim().length < 8) ok = false; });
+  if (!ok) {
+    alert('يرجى كتابة جملة لكل مشتق\nאנא כתבי משפט לכל נגזרת');
+    return;
+  }
+  document.getElementById('doneBox').style.display = 'block';
+  document.getElementById('doneBox').scrollIntoView({behavior:'smooth'});
+}
+</script>
+</body>
+</html>

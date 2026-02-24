@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>פעילות 1 – بلم قبل الكتابة</title>
+<style>
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+  font-family: 'Segoe UI', Tahoma, Arial, sans-serif;
+  background: linear-gradient(135deg, #1a1a2e, #16213e, #0f3460);
+  min-height: 100vh;
+  color: #fff;
+  padding: 20px;
+}
+.header {
+  text-align: center;
+  padding: 30px;
+  background: rgba(255,255,255,0.07);
+  border-radius: 20px;
+  margin-bottom: 25px;
+  border: 1px solid rgba(255,255,255,0.12);
+}
+.header h1 { font-size: 2em; color: #e94560; margin-bottom: 8px; }
+.header .subtitle { color: #a8c0ff; font-size: 1.05em; }
+.badge {
+  background: #e94560;
+  display: inline-block;
+  padding: 5px 22px;
+  border-radius: 20px;
+  margin-top: 10px;
+  font-weight: bold;
+  font-size: 1.15em;
+}
+.progress-bar {
+  background: rgba(255,255,255,0.1);
+  border-radius: 10px;
+  height: 8px;
+  margin-bottom: 25px;
+  overflow: hidden;
+}
+.progress-fill {
+  background: linear-gradient(90deg, #e94560, #a8c0ff);
+  height: 100%;
+  border-radius: 10px;
+  transition: width 0.6s ease;
+  width: 0%;
+}
+.card {
+  background: rgba(255,255,255,0.07);
+  border: 1px solid rgba(255,255,255,0.12);
+  border-radius: 20px;
+  padding: 30px;
+  margin-bottom: 20px;
+  display: none;
+  animation: fadeIn 0.5s ease;
+}
+.card.active { display: block; }
+@keyframes fadeIn { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: translateY(0); } }
+.step-title {
+  font-size: 1.35em;
+  font-weight: bold;
+  color: #a8c0ff;
+  margin-bottom: 18px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.step-num {
+  background: #e94560;
+  border-radius: 50%;
+  width: 36px; height: 36px;
+  display: flex; align-items: center; justify-content: center;
+  font-weight: bold;
+  flex-shrink: 0;
+}
+.question-box {
+  background: linear-gradient(135deg, #e94560cc, #c23152cc);
+  border-radius: 15px;
+  padding: 25px;
+  font-size: 1.25em;
+  line-height: 1.9;
+  text-align: center;
+  font-weight: bold;
+  margin: 18px 0;
+}
+.instruction {
+  background: rgba(168,192,255,0.1);
+  border-right: 4px solid #a8c0ff;
+  padding: 14px 18px;
+  border-radius: 0 10px 10px 0;
+  margin: 14px 0;
+  color: #dde8ff;
+  line-height: 1.7;
+}
+.timer {
+  text-align: center;
+  font-size: 5.5em;
+  font-weight: bold;
+  color: #e94560;
+  margin: 20px 0;
+  text-shadow: 0 0 20px rgba(233,69,96,0.5);
+  transition: color 0.3s;
+}
+.timer.warn { color: #ff9f43; }
+textarea {
+  width: 100%;
+  background: rgba(255,255,255,0.09);
+  border: 2px solid rgba(255,255,255,0.18);
+  border-radius: 12px;
+  color: #fff;
+  font-size: 1.1em;
+  padding: 14px;
+  resize: vertical;
+  font-family: inherit;
+  direction: rtl;
+  line-height: 1.7;
+  margin: 10px 0;
+  transition: border-color 0.3s;
+}
+textarea:focus { outline: none; border-color: #a8c0ff; }
+textarea::placeholder { color: rgba(255,255,255,0.38); }
+.btn {
+  background: linear-gradient(135deg, #e94560, #c23152);
+  color: #fff;
+  border: none;
+  border-radius: 25px;
+  padding: 13px 32px;
+  font-size: 1.05em;
+  cursor: pointer;
+  transition: all 0.3s;
+  font-family: inherit;
+  font-weight: bold;
+  margin: 6px 5px;
+}
+.btn:hover { transform: translateY(-2px); box-shadow: 0 8px 20px rgba(233,69,96,0.4); }
+.btn:disabled { opacity: 0.45; cursor: not-allowed; transform: none; box-shadow: none; }
+.btn-green {
+  background: linear-gradient(135deg, #4ecca3, #38b28a);
+  color: #0f2027;
+}
+.btn-green:hover { box-shadow: 0 8px 20px rgba(78,204,163,0.4); }
+.success-box {
+  background: rgba(78,204,163,0.12);
+  border: 2px solid rgba(78,204,163,0.35);
+  border-radius: 14px;
+  padding: 18px;
+  text-align: center;
+  display: none;
+  margin-top: 14px;
+  animation: fadeIn 0.4s ease;
+}
+.reflect-q { color: #4ecca3; font-weight: bold; margin: 14px 0 7px; font-size: 1.05em; }
+.center { text-align: center; margin-top: 18px; }
+.label { color: #a8c0ff; font-weight: bold; margin: 12px 0 6px; font-size: 1.05em; }
+</style>
+</head>
+<body>
+<div class="header">
+  <h1>🛑 بلم قبل الكتابة | בלם לפני כתיבה</h1>
+  <div class="subtitle">مجلس 1 – تطوير الرقابة الذاتية في الكتابة | מפגש 1 – פיתוח בקרה עצמית בכתיבה</div>
+  <div class="badge">رِيم</div>
+</div>
+
+<div class="progress-bar"><div class="progress-fill" id="prog"></div></div>
+
+<!-- שלב 1 -->
+<div class="card active" id="s1">
+  <div class="step-title"><div class="step-num">1</div>اقرئي السؤال | קראי את השאלה</div>
+  <div class="question-box">
+    هل يجب أن تُتاح وسائل التواصل الاجتماعي للطلاب أثناء الدراسة؟<br>اكتبي موقفك ودافعي عنه.<br>
+    <small style="font-size:0.72em;opacity:0.8;">האם מדיה חברתית צריכה להיות נגישה לתלמידים בזמן לימודים? כתבי עמדתך והגני עליה.</small>
+  </div>
+  <div class="instruction">⏸️ <strong>ممنوع الكتابة الآن! | אין לכתוב עדיין!</strong><br>اقرئي السؤال مرتين بصمت. | קראי את השאלה פעמיים בשקט.</div>
+  <div class="center"><button class="btn" onclick="startTimer()">مستعدة | מוכנה ✓</button></div>
+</div>
+
+<!-- שלב 2 -->
+<div class="card" id="s2">
+  <div class="step-title"><div class="step-num">2</div>وقت التفكير | זמן חשיבה</div>
+  <div class="instruction">🕐 فكري 30 ثانية بصمت — بدون كتابة | חשבי 30 שניות בשקט — ללא כתיבה</div>
+  <div class="timer" id="timerNum">30</div>
+  <div class="center"><button class="btn" id="btnAfterTimer" onclick="goTo(3)" disabled>متابعة → | ממשיכה →</button></div>
+</div>
+
+<!-- שלב 3 -->
+<div class="card" id="s3">
+  <div class="step-title"><div class="step-num">3</div>جملتا النية | שני משפטי כוונה</div>
+  <div class="instruction">قبل الكتابة – أجيبي على سؤالين قصيرين:<br>לפני שכותבים – עני על שתי שאלות קצרות:</div>
+  <div class="label">🔍 ماذا يسألون بالضبط? | מה בדיוק שואלים?</div>
+  <textarea id="q1" rows="2" placeholder="السؤال يطلب مني أن... | השאלה מבקשת ממני ש..."></textarea>
+  <div class="label">💡 ما موقفي؟ | מה העמדה שלי?</div>
+  <textarea id="q2" rows="2" placeholder="موقفي هو أن... | העמדה שלי היא ש..."></textarea>
+  <div class="center"><button class="btn" onclick="checkIntention()">فحص ✓ | בדיקה ✓</button></div>
+  <div class="success-box" id="intentOk">
+    ✅ ممتاز! لديك اتجاه واضح. | מצוין! יש לך כיוון ברור.<br><br>
+    <button class="btn-green btn" onclick="goTo(4)">إلى الكتابة! | לכתיבה!</button>
+  </div>
+</div>
+
+<!-- שלב 4 -->
+<div class="card" id="s4">
+  <div class="step-title"><div class="step-num">4</div>كتابة الإجابة | כתיבת התשובה</div>
+  <div class="instruction">✍️ اكتبي إجابة قصيرة ودقيقة (5-7 أسطر)<br>כתבי תשובה קצרה ומדויקת (5-7 שורות)<br>
+  <strong>تذكري: موقف + سبب واحد + مثال قصير | זכרי: עמדה + סיבה אחת + דוגמה קצרה</strong></div>
+  <textarea id="ans" rows="8" style="min-height:180px" placeholder="اكتبي هنا... | כתבי כאן..."></textarea>
+  <div style="color:rgba(255,255,255,0.45);font-size:0.88em;margin:4px 0 12px" id="wc">0 كلمة | 0 מילים</div>
+  <div class="center"><button class="btn" onclick="submitAns()">انتهيت! | סיימתי!</button></div>
+</div>
+
+<!-- שלב 5 -->
+<div class="card" id="s5">
+  <div class="step-title"><div class="step-num">5</div>تأمل | רפלקציה</div>
+  <div style="text-align:center;font-size:2.5em;margin:10px 0">🎉</div>
+  <div class="instruction">أحسنتِ! كتبتِ إجابة بعد تخطيط. | כל הכבוד! כתבת תשובה עם תכנון מוקדם.</div>
+  <div class="reflect-q">🤔 ما الذي أوقفني قبل أن أندفع? | מה עצר אותי לפני שרצתי?</div>
+  <textarea rows="2" placeholder="سطر واحد... | שורה אחת..."></textarea>
+  <div class="reflect-q">💡 ما الذي كان مختلفًا هذه المرة? | מה היה שונה הפעם?</div>
+  <textarea rows="2" placeholder="سطر واحد... | שורה אחת..."></textarea>
+  <div class="reflect-q">🎯 ما الذي سأتحقق منه في المرة القادمة? | מה אבדוק בפעם הבאה?</div>
+  <textarea rows="2" placeholder="سطر واحد... | שורה אחת..."></textarea>
+  <div class="center" style="margin-top:20px"><button class="btn" onclick="location.reload()">من البداية | מהתחלה</button></div>
+</div>
+
+<script>
+let cur = 1;
+function goTo(n) {
+  document.getElementById('s'+cur).classList.remove('active');
+  cur = n;
+  document.getElementById('s'+n).classList.add('active');
+  document.getElementById('prog').style.width = ((n-1)/4*100)+'%';
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+function startTimer() {
+  goTo(2);
+  let t = 30;
+  const d = document.getElementById('timerNum');
+  const b = document.getElementById('btnAfterTimer');
+  const iv = setInterval(() => {
+    t--;
+    d.textContent = t;
+    if (t <= 10) d.classList.add('warn');
+    if (t <= 0) {
+      clearInterval(iv);
+      d.textContent = '✓';
+      d.style.color = '#4ecca3';
+      b.disabled = false;
+    }
+  }, 1000);
+}
+function checkIntention() {
+  const a = document.getElementById('q1').value.trim();
+  const b = document.getElementById('q2').value.trim();
+  if (a.length < 5 || b.length < 5) {
+    alert('يرجى الإجابة على كلا السؤالين\nאנא כתבי תשובה לשתי השאלות');
+    return;
+  }
+  document.getElementById('intentOk').style.display = 'block';
+}
+document.addEventListener('DOMContentLoaded', () => {
+  document.getElementById('ans').addEventListener('input', function() {
+    const w = this.value.trim().split(/\s+/).filter(x=>x).length;
+    document.getElementById('wc').textContent = w+' كلمة | '+w+' מילים';
+  });
+});
+function submitAns() {
+  if (document.getElementById('ans').value.trim().length < 30) {
+    alert('اكتبي إجابة أطول\nכתבי תשובה ארוכה יותר');
+    return;
+  }
+  goTo(5);
+  document.getElementById('prog').style.width = '100%';
+}
+</script>
+</body>
+</html>
